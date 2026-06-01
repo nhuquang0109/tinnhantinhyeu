@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  width:100%; height:100%;
+  overflow:hidden;
+  background:#ffffff;
+  font-family:'Be Vietnam Pro', sans-serif;
+  transition: background-color 0.4s;
+}
+
+/* ── Tim rơi nền ── */
+#hearts-canvas {
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:0;
+  transition: opacity 0.5s;
+}
+
+/* ── Màn hình chào ── */
+#landing {
+  position:fixed;
+  top:0; left:0; width:100%; height:100%;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  pointer-events:all;
+}
+.land-title {
+  font-size:28px;
+  font-weight:700;
+  color:#1a1a1a;
+  letter-spacing:-0.01em;
+  margin-bottom:2px;
+}
+.land-link {
+  font-size:14px;
+  color:#888;
+  cursor:pointer;
+  text-decoration:none;
+  transition:color 0.2s;
+}
+.land-link:hover { color:#e05077; }
+.envelope-wrap {
+  cursor:pointer;
+  animation:envFloat 2.2s ease-in-out infinite;
+  transition:transform 0.2s;
+  margin-top:2px;
+}
+.envelope-wrap:hover { animation:none; transform:scale(1.12) !important; }
+@keyframes envFloat {
+  0%,100%{ transform:translateY(0) scale(1); }
+  50%{ transform:translateY(-7px) scale(1.04); }
+}
+
+.envelope-card {
+  background: #ffffff;
+  padding: 16px 20px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Ô chữ giữa màn hình ── */
+#msg-box {
+  position:fixed;
+  top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  z-index:10;
+  border: 1.5px solid #e8728a;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(4px);
+  padding: 24px 32px;
+  width: max-content;
+  max-width: min(90vw, 450px);
+  text-align:center;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(232, 114, 138, 0.15);
+  display:none;
+  transition: width 0.1s ease, height 0.1s ease;
+}
+
+#msg-text {
+  font-size: 18px;
+  font-weight:400;
+  color:#222;
+  letter-spacing:0.01em;
+  line-height:1.6;
+  white-space:pre-wrap;
+  min-height:1.6em;
+}
+
+#cursor {
+  display:inline-block;
+  width:1.5px;
+  height:1em;
+  background:#444;
+  margin-left:1px;
+  vertical-align:middle;
+  animation:blink 0.7s step-end infinite;
+}
+@keyframes blink {
+  0%,100%{ opacity:1; }
+  50%{ opacity:0; }
+}
+
+/* ── Màn hình phản hồi ── */
+#reply-box {
+  position:fixed;
+  top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  z-index:10;
+  border: 1.5px solid #e8728a;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(4px);
+  padding: 24px 32px;
+  text-align:center;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(232, 114, 138, 0.15);
+  display:none;
+  width: 90%;
+  max-width: 400px;
+  box-sizing: border-box;
+}
+
+#reply-box .final-text {
+  font-size:16px;
+  color:#222;
+  margin-bottom:18px;
+  line-height:1.7;
+}
+
+#reply-box .btn-row {
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 45px;
+}
+
+.btn-ok, .btn-maybe {
+  background:#e05077;
+  color:#fff;
+  border:none;
+  border-radius:20px;
+  padding:10px 26px;
+  font-size:14px;
+  font-family:'Be Vietnam Pro',sans-serif;
+  font-weight:500;
+  cursor:pointer;
+  box-shadow:0 2px 10px rgba(224,80,119,0.3);
+  white-space: nowrap;
+  transition:all 0.2s;
+}
+
+.btn-ok:hover { background:#c43d65; transform:scale(1.05); }
+
+.btn-maybe.running {
+  transition: left 0.25s ease-out, top 0.25s ease-out, background 0.2s;
+}
+
+/* ── Màn hình kết quả ── */
+#result-box {
+  position:fixed;
+  top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  z-index:10;
+  display:none;
+  text-align:center;
+}
+
+#result-inner {
+  display:inline-block;
+  border:1.5px solid #e8728a;
+  background:#ffffff;
+  padding:24px 32px;
+  border-radius:8px;
+  box-shadow:0 4px 20px rgba(232, 114, 138, 0.15);
+  animation:popIn 0.4s ease;
+  font-size:18px;
+  color:#222;
+  line-height:1.6;
+  font-weight:400;
+  letter-spacing:0.01em;
+  white-space:nowrap;
+}
+@keyframes popIn {
+  from{opacity:0;transform:translate(-50%,-50%) scale(0.85)}
+  to{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+
+/* Nút ĐƯỢC RỒI tách riêng bên dưới khung */
+.btn-final {
+  display: inline-block;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 11;
+  background:#e05077;
+  color:#fff;
+  border:none;
+  border-radius:20px;
+  padding:10px 30px;
+  font-size:14px;
+  font-family:'Be Vietnam Pro',sans-serif;
+  font-weight:500;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:0 2px 10px rgba(224,80,119,0.3);
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+  animation: fadeInUp 0.4s ease;
+}
+.btn-final:hover { background:#c43d65; transform:translateX(-50%) scale(1.05); }
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateX(-50%) translateY(10px); }
+  to   { opacity:1; transform:translateX(-50%) translateY(0); }
+}
+
+#result-cursor {
+  display:inline-block;
+  width:1.5px;
+  height:1em;
+  background:#333;
+  margin-left:1px;
+  vertical-align:middle;
+  animation:blink 0.7s step-end infinite;
+}
+
+/* Pháo hoa canvas */
+#fw-canvas {
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:5;
+  display:none;
+}

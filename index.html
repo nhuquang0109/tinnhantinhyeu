@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pháo hoa - Lời mời dễ thương</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Nhạc nền -->
+  <audio id="bg-music-1" src="assets/nen1.mp3" loop preload="auto"></audio>
+  <audio id="bg-music-2" src="assets/nen2.mp3" loop preload="auto"></audio>
+
+  <!-- Canvas hiệu ứng -->
+  <canvas id="hearts-canvas"></canvas>
+  <canvas id="fw-canvas"></canvas>
+
+  <!-- Màn hình chào -->
+  <div id="landing">
+    <div class="land-title">Bạn có tin nhắn mới</div>
+    <span class="land-link" onclick="startTyping()">Xem ngay</span>
+
+    <div class="envelope-wrap" onclick="startTyping()">
+      <div class="envelope-card">
+        <svg width="115" height="85" viewBox="0 0 100 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="10" width="90" height="55" rx="5" fill="#fdf3ef" stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M 5 10 L 50 40 L 95 10" stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M 5 65 L 50 35 L 95 65" stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M 14 26 L 14 48" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M 40 55 L 55 55" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M 45 59 L 65 59" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M 75 25 L 86 19" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M 77 30 L 86 25" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M 50 48 C 50 48 30 33 30 19 C 30 10 42 7 48 14 C 50 16 50 16 50 16 C 50 16 50 16 52 14 C 58 7 70 10 70 19 C 70 33 50 48 50 48 Z" fill="#f37c95" stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ô chữ typewriter -->
+  <div id="msg-box">
+    <span id="msg-text"></span><span id="cursor"></span>
+  </div>
+
+  <!-- Màn hình phản hồi -->
+  <div id="reply-box">
+    <div class="final-text">Vậy nên buổi tối đó sẽ tuyệt vời hơn<br>khi có em bên cạnh. 💕</div>
+    <div class="btn-row">
+      <button class="btn-ok" onclick="onOK()">Ok anh 💕</button>
+      <button class="btn-maybe" id="btn-run">Suy nghĩ...</button>
+    </div>
+  </div>
+
+  <!-- Màn hình kết quả -->
+  <div id="result-box">
+    <div id="result-inner">
+      <span id="result-text"></span><span id="result-cursor"></span>
+    </div>
+  </div>
+
+  <!-- Nút ĐƯỢC RỒI tách riêng -->
+  <a href="https://www.facebook.com/profile.php?id=61583187174725" target="_blank" class="btn-final" id="btn-final" style="display:none">ĐƯỢC RỒI</a>
+
+  <!-- Scripts (thứ tự quan trọng) -->
+  <script src="js/hearts.js"></script>
+  <script src="js/typewriter.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/floatingHearts.js"></script>
+  <script src="js/reply.js"></script>
+
+</body>
+</html>
